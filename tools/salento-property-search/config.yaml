@@ -1,0 +1,48 @@
+# Salento Property Search - Suchkonfiguration
+# Alle Werte hier anpassen, kein Code-Edit notwendig.
+
+search:
+  region_immobiliare: "provincia-lecce"
+  region_idealista: "lecce-provincia"
+  surface_min: 80
+  surface_max: 120
+  price_min: 0          # 0 = keine Untergrenze
+  price_max: 0          # 0 = keine Obergrenze
+  # Nur informativ: Listings werden NICHT serverseitig nach Typ gefiltert
+  # (Kategorie-IDs der Portale sind instabil). Stattdessen wird der Titel/Text
+  # gegen diese Keywords geprüft und im Output sichtbar gemacht.
+  property_type_keywords:
+    - "casa indipendente"
+    - "villa"
+    - "villetta"
+    - "rustico"
+    - "masseria"
+    - "trullo"
+    - "casale"
+  max_pages: 10
+
+scraping:
+  delay_min_seconds: 3
+  delay_max_seconds: 8
+  timeout_seconds: 20
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+  respect_robots: true
+  max_retries: 3
+
+flagging:
+  below_avg_threshold: 0.20   # 20% unter Zonen-Durchschnitt -> geflaggt
+
+output:
+  dir: "data"
+  csv_filename: "listings.csv"
+  json_filename: "listings.json"
+  debug_html_dir: "data/debug_html"
+
+geocoding:
+  # Bekannte Comuni/Frazioni sind in salento_search/geo.py hinterlegt.
+  # Für unbekannte Orte optional via Nominatim (OpenStreetMap) geocodieren.
+  enable_nominatim_fallback: true
+  cache_file: "data/geocode_cache.json"
+  nominatim_delay_seconds: 1.1
+  # Gemäß Nominatim Usage Policy: Kontakt-Mail im User-Agent angeben.
+  contact_email: ""
